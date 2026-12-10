@@ -316,4 +316,20 @@
 
     <string name="notification_channel_name">Torrent Downloading Finished</string>
 
+    <!-- WebDAV playback -->
+    <string name="webdav_pref_title">Play files with another app</string>
+    <string name="webdav_pref_summary">WebDAV access to the files of the server</string>
+    <string name="webdav_base_url_title">WebDAV address</string>
+    <string name="webdav_base_url_message">Address of your account root, for instance https://host/files/remote.php/dav/files/login</string>
+    <string name="webdav_username_title">User name</string>
+    <string name="webdav_password_title">Password</string>
+    <string name="webdav_server_root_title">Download folder on the server</string>
+    <string name="webdav_server_root_message">Start of the path shown by Transmission, for instance /home/login. It is replaced by the WebDAV folder below.</string>
+    <string name="webdav_webdav_root_title">Same folder over WebDAV</string>
+    <string name="webdav_webdav_root_message">The same place as seen over WebDAV, for instance /Seedbox</string>
+    <string name="webdav_not_set">Not set</string>
+    <string name="webdav_not_configured">Set the WebDAV address in the settings first</string>
+    <string name="webdav_invalid_address">Invalid WebDAV address</string>
+    <string name="webdav_play_with">Play with</string>
+    <string name="webdav_no_player">No app can play this file</string>
 </resources>

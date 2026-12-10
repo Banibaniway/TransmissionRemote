@@ -28,6 +28,7 @@ import net.yupol.transmissionremote.app.transport.TransportManager;
 import net.yupol.transmissionremote.app.transport.request.TorrentSetRequest;
 import net.yupol.transmissionremote.app.utils.DividerItemDecoration;
 import net.yupol.transmissionremote.app.utils.ParcelableUtils;
+import net.yupol.transmissionremote.app.webdav.WebDavPlayer;
 
 public class DirectoryFragment extends Fragment implements DirectoryAdapter.OnItemSelectedListener {
 
@@ -167,6 +168,19 @@ public class DirectoryFragment extends Fragment implements DirectoryAdapter.OnIt
                 Log.d(TAG, "success");
             }
         });
+    }
+
+    @Override
+    public void onFilePlay(int fileIndex) {
+        FilesPageFragment parentFragment = (FilesPageFragment) getParentFragment();
+        if (parentFragment == null || parentFragment.getTorrentInfo() == null || files == null) return;
+        File file = files[fileIndex];
+        WebDavPlayer.play(
+                requireContext(),
+                parentFragment.getTorrentInfo().getDownloadDir(),
+                file.getPath(),
+                file.getName()
+        );
     }
 
     public void setFiles(File[] files) {

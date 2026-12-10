@@ -239,4 +239,20 @@
     <string name="add_torrent_by_file">Fichier</string>
     <string name="add_torrent_by_address">Adresse</string>
 
+    <!-- Lecture WebDAV -->
+    <string name="webdav_pref_title">Lire les fichiers avec une autre appli</string>
+    <string name="webdav_pref_summary">Accès WebDAV aux fichiers du serveur</string>
+    <string name="webdav_base_url_title">Adresse WebDAV</string>
+    <string name="webdav_base_url_message">Adresse de la racine de ton compte, par exemple https://hôte/files/remote.php/dav/files/identifiant</string>
+    <string name="webdav_username_title">Identifiant</string>
+    <string name="webdav_password_title">Mot de passe</string>
+    <string name="webdav_server_root_title">Dossier de téléchargement sur le serveur</string>
+    <string name="webdav_server_root_message">Début du chemin affiché par Transmission, par exemple /home/identifiant. Il est remplacé par le dossier WebDAV ci-dessous.</string>
+    <string name="webdav_webdav_root_title">Même dossier en WebDAV</string>
+    <string name="webdav_webdav_root_message">Le même emplacement vu en WebDAV, par exemple /Seedbox</string>
+    <string name="webdav_not_set">Non défini</string>
+    <string name="webdav_not_configured">Renseigne d\'abord l\'adresse WebDAV dans les paramètres</string>
+    <string name="webdav_invalid_address">Adresse WebDAV invalide</string>
+    <string name="webdav_play_with">Lire avec</string>
+    <string name="webdav_no_player">Aucune appli ne peut lire ce fichier</string>
 </resources>

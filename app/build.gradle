@@ -2,20 +2,18 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'com.google.dagger.hilt.android'
-apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
 
 repositories {
     mavenCentral()
 }
 
 android {
-    compileSdk 33
+    compileSdk 35
     defaultConfig {
         minSdkVersion 26
-        targetSdkVersion 33
-        versionCode 91900
-        versionName '0.9.19'
+        targetSdkVersion 34
+        versionCode 91901
+        versionName '0.9.19-fork1'
         applicationId 'net.yupol.transmissionremote.app'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -27,20 +25,27 @@ android {
     kotlinOptions {
         jvmTarget = '11'
     }
+    signingConfigs {
+        release {
+            // Provided by the GitHub Action (see .github/workflows/build_apk.yml)
+            def keystorePath = System.getenv('KEYSTORE_FILE')
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         debug {
-            manifestPlaceholders.crashlyticsEnabled = false
         }
         release {
+            // Falls back to the debug key when no release key is provided
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            manifestPlaceholders.crashlyticsEnabled = true
-
-            lintOptions {
-                disable 'MissingTranslation'
-                abortOnError false
-            }
         }
     }
     packagingOptions {
@@ -49,12 +54,15 @@ android {
         }
     }
 
-    dataBinding {
-        enabled true
+    buildFeatures {
+        dataBinding true
+        viewBinding true
+        buildConfig true
     }
 
-    buildFeatures {
-        viewBinding true
+    lint {
+        disable 'MissingTranslation'
+        abortOnError false
     }
 
     testOptions {
@@ -106,12 +114,6 @@ dependencies {
 
     // Emoji
     implementation 'com.vdurmont:emoji-java:4.0.0'
-
-    // Firebase
-    implementation platform('com.google.firebase:firebase-bom:32.3.1')
-    implementation 'com.google.firebase:firebase-crashlytics'
-    implementation 'com.google.firebase:firebase-config-ktx'
-    implementation 'com.google.firebase:firebase-analytics-ktx'
 
     // OkHttp
     implementation platform('com.squareup.okhttp3:okhttp-bom:4.10.0')

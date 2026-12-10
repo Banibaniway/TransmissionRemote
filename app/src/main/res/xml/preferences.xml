@@ -23,6 +23,12 @@
         app:iconSpaceReserved="false">
         <intent android:action=".preferences.NotificationsPreferencesActivity"/>
     </PreferenceScreen>
+    <PreferenceScreen
+        android:title="@string/webdav_pref_title"
+        android:summary="@string/webdav_pref_summary"
+        app:iconSpaceReserved="false">
+        <intent android:action=".preferences.WebDavPreferencesActivity" />
+    </PreferenceScreen>
     <CheckBoxPreference
         android:title="@string/show_add_torrent_fab_title"
         android:key="@string/show_add_torrent_fab_key"

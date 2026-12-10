@@ -288,10 +288,12 @@ public class DirectoryAdapter extends RecyclerView.Adapter<DirectoryAdapter.View
                 public void onClick(View v) {
                     if (getItemViewType() == R.id.view_type_directory) {
                         listener.onDirectorySelected(getAdapterPosition());
+                    } else if (binding.checkbox.isEnabled()) {
+                        binding.checkbox.setChecked(!binding.checkbox.isChecked());
                     } else {
-                        if (binding.checkbox.isEnabled()) {
-                            binding.checkbox.setChecked(!binding.checkbox.isChecked());
-                        }
+                        // The file is completely downloaded: open it in a video player
+                        Integer fileIndex = getItem(getAdapterPosition());
+                        listener.onFilePlay(fileIndex);
                     }
                 }
             });
@@ -369,5 +371,6 @@ public class DirectoryAdapter extends RecyclerView.Adapter<DirectoryAdapter.View
         void onFileChecked(int fileIndex, boolean isChecked);
         void onDirectoryPriorityChanged(int position, Priority priority);
         void onFilePriorityChanged(int fileIndex, Priority priority);
+        void onFilePlay(int fileIndex);
     }
 }
