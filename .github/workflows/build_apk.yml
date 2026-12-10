@@ -44,7 +44,18 @@ jobs:
           ALIAS: ${{ secrets.ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         shell: bash
-        run: ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+        run: |
+          # Maven Central sometimes answers 429 to GitHub runners: retry a few times
+          ok=0
+          for attempt in 1 2 3; do
+            if ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log; then
+              ok=1
+              break
+            fi
+            echo "Attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 60; fi
+          done
+          [ "$ok" = 1 ]
 
       - name: Save build log on failure
         if: failure()
