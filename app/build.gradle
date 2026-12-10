@@ -31,9 +31,9 @@ android {
             def keystorePath = System.getenv('KEYSTORE_FILE')
             if (keystorePath) {
                 storeFile file(keystorePath)
-                storePassword System.getenv('KEYSTORE_PASSWORD')
-                keyAlias System.getenv('ALIAS')
-                keyPassword System.getenv('KEY_PASSWORD')
+                storePassword System.getenv('KEYSTORE_PASSWORD')?.trim()
+                keyAlias System.getenv('ALIAS')?.trim()
+                keyPassword System.getenv('KEY_PASSWORD')?.trim()
             }
         }
     }

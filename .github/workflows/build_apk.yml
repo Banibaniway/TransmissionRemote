@@ -38,6 +38,27 @@ jobs:
             echo "No KEYSTORE_BASE64 secret: signing with the debug key"
           fi
 
+      - name: Check signing key
+        if: env.KEYSTORE_FILE != ''
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set +e
+          {
+            echo "== keystore content (passwords are never printed) =="
+            keytool -list -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" 2>&1 | head -20
+            echo "== requested alias: [$ALIAS] =="
+            for name in KEYSTORE_PASSWORD ALIAS KEY_PASSWORD; do
+              value="${!name}"
+              if [ -z "$value" ]; then echo "$name is EMPTY"; fi
+              if [[ "$value" =~ [[:space:]] ]]; then echo "$name contains a space or a line break"; fi
+            done
+          } 2>&1 | tee keycheck.log
+          exit 0
+
       - name: Build release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -65,10 +86,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           mkdir -p "$RUNNER_TEMP/logs"
           cp build.log "$RUNNER_TEMP/logs/build.log"
+          cp keycheck.log "$RUNNER_TEMP/logs/keycheck.log" || true
           git checkout -q --orphan build-logs
           git rm -rf -q . || true
           cp "$RUNNER_TEMP/logs/build.log" build.log
-          git add build.log
+          cp "$RUNNER_TEMP/logs/keycheck.log" keycheck.log || true
+          git add build.log keycheck.log || git add build.log
           git commit -q -m "Build log for ${{ github.sha }}"
           git push -f origin build-logs
 
