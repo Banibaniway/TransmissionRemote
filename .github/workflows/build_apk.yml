@@ -43,7 +43,23 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           ALIAS: ${{ secrets.ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --stacktrace
+        shell: bash
+        run: ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+
+      - name: Save build log on failure
+        if: failure()
+        shell: bash
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/logs"
+          cp build.log "$RUNNER_TEMP/logs/build.log"
+          git checkout -q --orphan build-logs
+          git rm -rf -q . || true
+          cp "$RUNNER_TEMP/logs/build.log" build.log
+          git add build.log
+          git commit -q -m "Build log for ${{ github.sha }}"
+          git push -f origin build-logs
 
       - name: Check signature
         run: |
