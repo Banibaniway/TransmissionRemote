@@ -139,6 +139,12 @@
             <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".preferences.PreferencesActivity"/>
         </activity>
 
+        <activity android:name=".webdav.WebDavBrowserActivity"
+            android:exported="false"
+            android:label="@string/webdav_browser_title">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".MainActivity"/>
+        </activity>
+
         <service android:name=".transport.NoCacheGoogleHttpClientSpiceService"
             android:exported="false" />
 

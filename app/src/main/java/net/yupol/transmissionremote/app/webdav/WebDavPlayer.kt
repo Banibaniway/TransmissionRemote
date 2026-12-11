@@ -36,6 +36,25 @@ object WebDavPlayer {
             return
         }
 
+        launchPlayer(context, uri, fileName)
+    }
+
+    /** Plays a file picked in the WebDAV browser (full address, credentials added here). */
+    @JvmStatic
+    fun playUrl(context: Context, url: String, fileName: String) {
+        val settings = WebDavSettings(context).resolve(TransmissionRemote.getApplication(context).getActiveServer())
+        val base = Uri.parse(url)
+        val scheme = base.scheme
+        val authority = base.encodedAuthority?.substringAfterLast('@')
+        if (scheme == null || authority.isNullOrBlank()) {
+            Toast.makeText(context, R.string.webdav_invalid_address, Toast.LENGTH_LONG).show()
+            return
+        }
+        val uri = Uri.parse("$scheme://${userInfo(settings)}$authority${base.encodedPath.orEmpty()}")
+        launchPlayer(context, uri, fileName)
+    }
+
+    private fun launchPlayer(context: Context, uri: Uri, fileName: String) {
         val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mimeTypeOf(fileName))
         try {
             context.startActivity(Intent.createChooser(intent, context.getString(R.string.webdav_play_with)))
@@ -43,6 +62,12 @@ object WebDavPlayer {
             Toast.makeText(context, R.string.webdav_no_player, Toast.LENGTH_LONG).show()
         }
     }
+
+    private fun userInfo(settings: WebDavSettings.Resolved): String =
+        settings.username.takeIf { it.isNotEmpty() }?.let { user ->
+            val password = settings.password
+            Uri.encode(user) + if (password.isNotEmpty()) ":" + Uri.encode(password) + "@" else "@"
+        }.orEmpty()
 
     /**
      * Builds https://[user:password@]host/base/<webDavRoot>/<torrent folder>/<file>.
@@ -66,13 +91,8 @@ object WebDavPlayer {
             .filter { it.isNotBlank() }
             .joinToString("/") { Uri.encode(it) }
 
-        val userInfo = settings.username.takeIf { it.isNotEmpty() }?.let { user ->
-            val password = settings.password
-            Uri.encode(user) + if (password.isNotEmpty()) ":" + Uri.encode(password) + "@" else "@"
-        }.orEmpty()
-
         val basePath = base.encodedPath.orEmpty().trimEnd('/')
-        return Uri.parse("$scheme://$userInfo$host$basePath/$segments")
+        return Uri.parse("$scheme://${userInfo(settings)}$host$basePath/$segments")
     }
 
     private fun mimeTypeOf(fileName: String): String {

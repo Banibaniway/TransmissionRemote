@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Temporary: sign with the debug key. Set to "true" once the release key secrets are valid.
-  USE_RELEASE_KEY: "false"
+  USE_RELEASE_KEY: "true"
 
 jobs:
   build:

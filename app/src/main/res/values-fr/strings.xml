@@ -329,4 +329,7 @@
     <string name="webdav_default_value">Par défaut : %s</string>
     <string name="webdav_same_as_server">Identique au serveur Transmission</string>
     <string name="app_theme_title">Thème</string>
+    <string name="webdav_browser_title">Fichiers du serveur</string>
+    <string name="webdav_browser_empty">Dossier vide</string>
+    <string name="webdav_browser_error">Impossible de lire le dossier : %s</string>
 </resources>

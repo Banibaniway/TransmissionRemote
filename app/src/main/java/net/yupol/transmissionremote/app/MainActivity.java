@@ -156,6 +156,7 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
     private static final int DRAWER_ITEM_ID_SETTINGS = 101;
     private static final int DRAWER_ITEM_ID_NIGHT_MODE = 102;
     private static final int DRAWER_ITEM_FREE_SPACE = 103;
+    private static final int DRAWER_ITEM_ID_FILES = 104;
 
     private TransmissionRemote application;
     private TorrentUpdater torrentUpdater;
@@ -313,6 +314,12 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
                 .withIcon(R.drawable.ic_settings)
                 .withSelectable(false);
 
+        final PrimaryDrawerItem filesItem = new PrimaryDrawerItem()
+                .withName(R.string.webdav_browser_title)
+                .withIdentifier(DRAWER_ITEM_ID_FILES)
+                .withIcon(R.drawable.ic_folder)
+                .withSelectable(false);
+
         final PrimaryDrawerItem nightModeItem = new PrimaryDrawerItem()
                 .withName(R.string.night_mode)
                 .withIdentifier(DRAWER_ITEM_ID_NIGHT_MODE)
@@ -392,6 +399,7 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
                 .addDrawerItems(sortItems)
                 .addStickyDrawerItems(
                         nightModeItem,
+                        filesItem,
                         settingsItem,
                         freeSpaceFooterDrawerItem
                 )
@@ -401,6 +409,8 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
                         if (drawerItem instanceof SortDrawerItem) {
                             handleSortItemClick((SortDrawerItem) drawerItem);
                             return true;
+                        } else if (drawerItem.getIdentifier() == DRAWER_ITEM_ID_FILES) {
+                            startActivity(new Intent(MainActivity.this, net.yupol.transmissionremote.app.webdav.WebDavBrowserActivity.class));
                         } else if (drawerItem.getIdentifier() == DRAWER_ITEM_ID_SETTINGS) {
                             startActivity(new Intent(MainActivity.this, PreferencesActivity.class));
                         }
