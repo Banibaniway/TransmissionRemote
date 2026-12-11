@@ -11,6 +11,15 @@
         android:entryValues="@array/pref_update_interval_entry_values"
         android:defaultValue="@string/update_interval_default_value"
         app:iconSpaceReserved="false" />
+    <ListPreference
+        android:key="@string/app_theme_key"
+        android:title="@string/app_theme_title"
+        android:dialogTitle="@string/app_theme_title"
+        android:entries="@array/pref_app_theme_entries"
+        android:entryValues="@array/pref_app_theme_entry_values"
+        android:defaultValue="@string/app_theme_default_value"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
     <PreferenceScreen
         android:title="@string/servers"
         android:summary="@string/add_remove_servers"

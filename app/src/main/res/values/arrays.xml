@@ -28,4 +28,18 @@
         <item>Remove from list…</item>
         <item>Trash data and remove from list…</item>
     </string-array>
+    <array name="pref_app_theme_entries">
+        <item>Original</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Red</item>
+    </array>
+    <array name="pref_app_theme_entry_values" translatable="false">
+        <item>original</item>
+        <item>blue</item>
+        <item>green</item>
+        <item>orange</item>
+        <item>red</item>
+    </array>
 </resources>

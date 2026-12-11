@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeOverlay.Palette.Blue" parent="">
+        <item name="colorPrimary">#1a6fe8</item>
+        <item name="colorPrimaryDark">#1555b5</item>
+        <item name="colorAccent">#1a6fe8</item>
+        <item name="android:navigationBarColor">#1555b5</item>
+        <item name="android:windowBackground">#eef3fa</item>
+        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_selected">#e4edf9</item>
+    </style>
+    <style name="ThemeOverlay.Palette.Green" parent="">
+        <item name="colorPrimary">#009865</item>
+        <item name="colorPrimaryDark">#00734c</item>
+        <item name="colorAccent">#009865</item>
+        <item name="android:navigationBarColor">#00734c</item>
+        <item name="android:windowBackground">#ecf6f1</item>
+        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_selected">#dcefe5</item>
+    </style>
+    <style name="ThemeOverlay.Palette.Orange" parent="">
+        <item name="colorPrimary">#c75d00</item>
+        <item name="colorPrimaryDark">#9a4800</item>
+        <item name="colorAccent">#c75d00</item>
+        <item name="android:navigationBarColor">#9a4800</item>
+        <item name="android:windowBackground">#fbf3ea</item>
+        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_selected">#f7e6d3</item>
+    </style>
+    <style name="ThemeOverlay.Palette.Red" parent="">
+        <item name="colorPrimary">#d92d3a</item>
+        <item name="colorPrimaryDark">#a8202b</item>
+        <item name="colorAccent">#d92d3a</item>
+        <item name="android:navigationBarColor">#a8202b</item>
+        <item name="android:windowBackground">#fbeeee</item>
+        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_selected">#f7dcdd</item>
+    </style>
+</resources>

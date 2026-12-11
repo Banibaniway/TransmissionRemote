@@ -28,4 +28,18 @@
         <item>Supprimer de la liste…</item>
         <item>Supprimer les fichiers et supprimer de la liste…</item>
     </string-array>
+    <array name="pref_app_theme_entries">
+        <item>Original</item>
+        <item>Bleu</item>
+        <item>Vert</item>
+        <item>Orange</item>
+        <item>Rouge</item>
+    </array>
+    <array name="pref_app_theme_entry_values">
+        <item>original</item>
+        <item>blue</item>
+        <item>green</item>
+        <item>orange</item>
+        <item>red</item>
+    </array>
 </resources>

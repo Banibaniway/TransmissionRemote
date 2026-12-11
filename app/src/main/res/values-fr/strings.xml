@@ -328,4 +328,5 @@
     </plurals>
     <string name="webdav_default_value">Par défaut : %s</string>
     <string name="webdav_same_as_server">Identique au serveur Transmission</string>
+    <string name="app_theme_title">Thème</string>
 </resources>

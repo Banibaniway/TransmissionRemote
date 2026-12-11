@@ -25,6 +25,7 @@ import net.yupol.transmissionremote.app.preferences.PreferencesRepository
 import net.yupol.transmissionremote.app.server.Server
 import net.yupol.transmissionremote.app.sorting.SortOrder
 import net.yupol.transmissionremote.app.sorting.SortedBy
+import net.yupol.transmissionremote.app.theme.AppPalette
 import net.yupol.transmissionremote.app.theme.NightMode
 import java.util.LinkedList
 import java.util.Objects
@@ -77,6 +78,7 @@ class TransmissionRemote : Application(), OnSharedPreferenceChangeListener {
 
     override fun onCreate() {
         super.onCreate()
+        AppPalette.install(this)
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             preferencesRepository.getNightMode().collect { nightMode ->
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
