@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 import net.yupol.transmissionremote.app.R
 import net.yupol.transmissionremote.app.TransmissionRemote
 import net.yupol.transmissionremote.app.preferences.WebDavPreferencesActivity
+import net.yupol.transmissionremote.app.utils.DividerItemDecoration
 
 /** Read-only browser of everything stored on the WebDAV account; a tap on a file plays it. */
 class WebDavBrowserActivity : AppCompatActivity() {
@@ -60,6 +61,7 @@ class WebDavBrowserActivity : AppCompatActivity() {
         list = findViewById(R.id.webdav_list)
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
+        list.addItemDecoration(DividerItemDecoration(this))
 
         supportActionBar?.apply {
             setTitle(R.string.webdav_browser_title)
