@@ -73,7 +73,7 @@ class WebDavClient(private val username: String, private val password: String) {
                 val resolved = href?.let { requested.resolve(it) }
                 if (resolved != null && !samePlace(resolved, requested)) {
                     val name = resolved.pathSegments.lastOrNull { it.isNotEmpty() }.orEmpty()
-                    if (name.isNotEmpty()) {
+                    if (name.isNotEmpty() && !name.startsWith(".")) {
                         var url = resolved.toString()
                         if (isDirectory && !url.endsWith("/")) url += "/"
                         entries.add(WebDavEntry(name, url, isDirectory, size))

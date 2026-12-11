@@ -48,7 +48,11 @@ class WebDavBrowserActivity : AppCompatActivity() {
             return
         }
         client = WebDavClient(settings.username, settings.password)
-        rootUrl = settings.baseUrl.trimEnd('/') + "/"
+        // Start in the Seedbox folder (WebDAV root of the downloads); account root if none is known
+        val start = settings.webDavRoot.trim('/').split('/')
+            .filter { it.isNotEmpty() }
+            .joinToString("/") { Uri.encode(it) }
+        rootUrl = settings.baseUrl.trimEnd('/') + "/" + if (start.isEmpty()) "" else "$start/"
 
         setContentView(R.layout.webdav_browser_activity)
         progress = findViewById(R.id.webdav_progress)

@@ -398,8 +398,8 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
                 .addDrawerItems(new SectionDrawerItem().withName(R.string.drawer_sort_by).withDivider(false))
                 .addDrawerItems(sortItems)
                 .addStickyDrawerItems(
-                        nightModeItem,
                         filesItem,
+                        nightModeItem,
                         settingsItem,
                         freeSpaceFooterDrawerItem
                 )
