@@ -6,8 +6,9 @@
         <item name="colorAccent">#1a6fe8</item>
         <item name="android:navigationBarColor">#1555b5</item>
         <item name="android:windowBackground">#eef3fa</item>
-        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_background">#eef3fa</item>
         <item name="material_drawer_selected">#e4edf9</item>
+        <item name="drawerHeaderTint">#B31A6FE8</item>
     </style>
     <style name="ThemeOverlay.Palette.Green" parent="">
         <item name="colorPrimary">#009865</item>
@@ -15,8 +16,9 @@
         <item name="colorAccent">#009865</item>
         <item name="android:navigationBarColor">#00734c</item>
         <item name="android:windowBackground">#ecf6f1</item>
-        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_background">#ecf6f1</item>
         <item name="material_drawer_selected">#dcefe5</item>
+        <item name="drawerHeaderTint">#B3009865</item>
     </style>
     <style name="ThemeOverlay.Palette.Orange" parent="">
         <item name="colorPrimary">#c75d00</item>
@@ -24,8 +26,9 @@
         <item name="colorAccent">#c75d00</item>
         <item name="android:navigationBarColor">#9a4800</item>
         <item name="android:windowBackground">#fbf3ea</item>
-        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_background">#fbf3ea</item>
         <item name="material_drawer_selected">#f7e6d3</item>
+        <item name="drawerHeaderTint">#B3C75D00</item>
     </style>
     <style name="ThemeOverlay.Palette.Red" parent="">
         <item name="colorPrimary">#d92d3a</item>
@@ -33,7 +36,8 @@
         <item name="colorAccent">#d92d3a</item>
         <item name="android:navigationBarColor">#a8202b</item>
         <item name="android:windowBackground">#fbeeee</item>
-        <item name="material_drawer_background">#ffffff</item>
+        <item name="material_drawer_background">#fbeeee</item>
         <item name="material_drawer_selected">#f7dcdd</item>
+        <item name="drawerHeaderTint">#B3D92D3A</item>
     </style>
 </resources>

@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.content.SharedPreferences
 import android.os.Build
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.TypedValue
 import androidx.preference.PreferenceManager
 import net.yupol.transmissionremote.app.R
 import java.lang.ref.WeakReference
@@ -48,6 +50,23 @@ object AppPalette {
         if (style != 0) activity.theme.applyStyle(style, true)
     }
 
+    /**
+     * Window-level colours are read when the window is created, which the splash screen of the main
+     * activity can do before the overlay is there: set them again explicitly.
+     */
+    private fun applyWindowColors(activity: Activity) {
+        if (overlay(selected()) == 0) return
+        val value = TypedValue()
+        if (activity.theme.resolveAttribute(android.R.attr.navigationBarColor, value, true) &&
+            value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            activity.window.navigationBarColor = value.data
+        }
+        if (activity.theme.resolveAttribute(android.R.attr.windowBackground, value, true) &&
+            value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            activity.window.setBackgroundDrawable(ColorDrawable(value.data))
+        }
+    }
+
     fun install(application: Application) {
         prefs = PreferenceManager.getDefaultSharedPreferences(application)
         prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -64,6 +83,7 @@ object AppPalette {
 
             override fun onActivityResumed(activity: Activity) {
                 current = WeakReference(activity)
+                applyWindowColors(activity)
                 val appliedValue = applied[activity]
                 if (appliedValue != null && appliedValue != selected() && !activity.isFinishing) {
                     activity.recreate()

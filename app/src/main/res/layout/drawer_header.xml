@@ -15,6 +15,15 @@
         android:scaleType="fitXY"
         android:src="@drawable/bg_drawer_header" />
 
+    <View
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignStart="@id/content_layout"
+        android:layout_alignTop="@id/content_layout"
+        android:layout_alignEnd="@id/content_layout"
+        android:layout_alignBottom="@id/content_layout"
+        android:background="?attr/drawerHeaderTint" />
+
     <RelativeLayout android:id="@id/content_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

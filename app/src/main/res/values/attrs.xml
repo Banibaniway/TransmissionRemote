@@ -15,4 +15,5 @@
     <declare-styleable name="BandwidthLimitFragment">
         <attr name="disableable_limits" format="boolean"/>
     </declare-styleable>
+    <attr name="drawerHeaderTint" format="color|reference"/>
 </resources>

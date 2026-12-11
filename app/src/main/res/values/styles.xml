@@ -11,6 +11,8 @@
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:listDivider">@color/divider</item>
 
+        <item name="drawerHeaderTint">@android:color/transparent</item>
+
         <item name="actionBarTheme">@style/ActionBarTheme</item>
         <item name="actionModeStyle">@style/ActionModeTheme</item>
         <item name="actionBarPopupTheme">@style/ActionBarPopupTheme</item>

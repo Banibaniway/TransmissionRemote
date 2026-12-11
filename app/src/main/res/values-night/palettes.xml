@@ -8,6 +8,7 @@
         <item name="android:windowBackground">#050d1a</item>
         <item name="material_drawer_background">#0a1628</item>
         <item name="material_drawer_selected">#13294a</item>
+        <item name="drawerHeaderTint">#B30F2A4D</item>
     </style>
     <style name="ThemeOverlay.Palette.Green" parent="">
         <item name="colorPrimary">#0f3328</item>
@@ -17,6 +18,7 @@
         <item name="android:windowBackground">#030e0a</item>
         <item name="material_drawer_background">#0a1f18</item>
         <item name="material_drawer_selected">#154235</item>
+        <item name="drawerHeaderTint">#B30F3328</item>
     </style>
     <style name="ThemeOverlay.Palette.Orange" parent="">
         <item name="colorPrimary">#3a2515</item>
@@ -26,6 +28,7 @@
         <item name="android:windowBackground">#120a05</item>
         <item name="material_drawer_background">#1d1209</item>
         <item name="material_drawer_selected">#4a2f1a</item>
+        <item name="drawerHeaderTint">#B33A2515</item>
     </style>
     <style name="ThemeOverlay.Palette.Red" parent="">
         <item name="colorPrimary">#3d1219</item>
@@ -35,5 +38,6 @@
         <item name="android:windowBackground">#140507</item>
         <item name="material_drawer_background">#230b0f</item>
         <item name="material_drawer_selected">#4e1a22</item>
+        <item name="drawerHeaderTint">#B33D1219</item>
     </style>
 </resources>
