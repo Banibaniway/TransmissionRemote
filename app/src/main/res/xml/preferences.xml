@@ -15,19 +15,19 @@
         android:title="@string/servers"
         android:summary="@string/add_remove_servers"
         app:iconSpaceReserved="false">
-        <intent android:action=".preferences.ServersActivity"/>
+        <intent android:targetPackage="net.yupol.transmissionremote.app" android:targetClass="net.yupol.transmissionremote.app.preferences.ServersActivity"/>
     </PreferenceScreen>
     <PreferenceScreen
         android:title="@string/preferences_notifications_title"
         android:summary="@string/preferences_notifications_summary"
         app:iconSpaceReserved="false">
-        <intent android:action=".preferences.NotificationsPreferencesActivity"/>
+        <intent android:targetPackage="net.yupol.transmissionremote.app" android:targetClass="net.yupol.transmissionremote.app.preferences.NotificationsPreferencesActivity"/>
     </PreferenceScreen>
     <PreferenceScreen
         android:title="@string/webdav_pref_title"
         android:summary="@string/webdav_pref_summary"
         app:iconSpaceReserved="false">
-        <intent android:action=".preferences.WebDavPreferencesActivity" />
+        <intent android:targetPackage="net.yupol.transmissionremote.app" android:targetClass="net.yupol.transmissionremote.app.preferences.WebDavPreferencesActivity"/>
     </PreferenceScreen>
     <CheckBoxPreference
         android:title="@string/show_add_torrent_fab_title"
@@ -38,6 +38,6 @@
         android:title="@string/preferences_advanced_title"
         android:summary="@string/preferences_advanced_summary"
         app:iconSpaceReserved="false">
-        <intent android:action=".preferences.AdvancedPreferencesActivity" />
+        <intent android:targetPackage="net.yupol.transmissionremote.app" android:targetClass="net.yupol.transmissionremote.app.preferences.AdvancedPreferencesActivity"/>
     </PreferenceScreen>
 </PreferenceScreen>

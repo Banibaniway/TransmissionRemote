@@ -240,6 +240,7 @@
     <string name="add_torrent_by_address">Adresse</string>
 
     <!-- Lecture WebDAV -->
+    <string name="show_add_torrent_fab_title">Afficher le bouton flottant \"Ajouter un torrent\"</string>
     <string name="webdav_pref_title">Lire les fichiers avec une autre appli</string>
     <string name="webdav_pref_summary">Accès WebDAV aux fichiers du serveur</string>
     <string name="webdav_base_url_title">Adresse WebDAV</string>
