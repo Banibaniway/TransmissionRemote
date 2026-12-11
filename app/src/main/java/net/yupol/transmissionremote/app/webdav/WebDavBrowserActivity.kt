@@ -136,22 +136,25 @@ class WebDavBrowserActivity : AppCompatActivity() {
         }
 
         class Holder(view: View) : RecyclerView.ViewHolder(view) {
-            val title: TextView = view.findViewById(android.R.id.text1)
-            val subtitle: TextView = view.findViewById(android.R.id.text2)
+            val icon: View = view.findViewById(R.id.webdav_item_icon)
+            val title: TextView = view.findViewById(R.id.webdav_item_title)
+            val subtitle: TextView = view.findViewById(R.id.webdav_item_subtitle)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
             val view = LayoutInflater.from(parent.context)
-                .inflate(android.R.layout.simple_list_item_2, parent, false)
+                .inflate(R.layout.webdav_browser_item, parent, false)
             return Holder(view)
         }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val entry = items[position]
-            holder.title.text = (if (entry.isDirectory) "📁 " else "") + entry.name
+            holder.title.text = entry.name
             if (entry.isDirectory) {
+                holder.icon.visibility = View.VISIBLE
                 holder.subtitle.visibility = View.GONE
             } else {
+                holder.icon.visibility = View.GONE
                 holder.subtitle.visibility = View.VISIBLE
                 holder.subtitle.text = Formatter.formatFileSize(holder.itemView.context, entry.size)
             }
