@@ -6,13 +6,11 @@
         android:title="@string/webdav_base_url_title"
         android:dialogTitle="@string/webdav_base_url_title"
         android:dialogMessage="@string/webdav_base_url_message"
-        app:useSimpleSummaryProvider="true"
         app:iconSpaceReserved="false" />
     <EditTextPreference
         android:key="webdav_username"
         android:title="@string/webdav_username_title"
         android:dialogTitle="@string/webdav_username_title"
-        app:useSimpleSummaryProvider="true"
         app:iconSpaceReserved="false" />
     <EditTextPreference
         android:key="webdav_password"
@@ -24,13 +22,11 @@
         android:title="@string/webdav_server_root_title"
         android:dialogTitle="@string/webdav_server_root_title"
         android:dialogMessage="@string/webdav_server_root_message"
-        app:useSimpleSummaryProvider="true"
         app:iconSpaceReserved="false" />
     <EditTextPreference
         android:key="webdav_webdav_root"
         android:title="@string/webdav_webdav_root_title"
         android:dialogTitle="@string/webdav_webdav_root_title"
         android:dialogMessage="@string/webdav_webdav_root_message"
-        app:useSimpleSummaryProvider="true"
         app:iconSpaceReserved="false" />
 </PreferenceScreen>

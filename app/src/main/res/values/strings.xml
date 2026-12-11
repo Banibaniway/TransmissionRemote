@@ -332,4 +332,6 @@
     <string name="webdav_invalid_address">Invalid WebDAV address</string>
     <string name="webdav_play_with">Play with</string>
     <string name="webdav_no_player">No app can play this file</string>
+    <string name="webdav_default_value">Default: %s</string>
+    <string name="webdav_same_as_server">Same as the Transmission server</string>
 </resources>

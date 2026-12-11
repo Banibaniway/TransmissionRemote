@@ -7,6 +7,7 @@ import android.net.Uri
 import android.webkit.MimeTypeMap
 import android.widget.Toast
 import net.yupol.transmissionremote.app.R
+import net.yupol.transmissionremote.app.TransmissionRemote
 import net.yupol.transmissionremote.app.preferences.WebDavPreferencesActivity
 
 /**
@@ -21,7 +22,8 @@ object WebDavPlayer {
      */
     @JvmStatic
     fun play(context: Context, downloadDir: String?, filePath: String, fileName: String) {
-        val settings = WebDavSettings(context)
+        val server = TransmissionRemote.getApplication(context).getActiveServer()
+        val settings = WebDavSettings(context).resolve(server)
         if (!settings.isConfigured) {
             Toast.makeText(context, R.string.webdav_not_configured, Toast.LENGTH_LONG).show()
             context.startActivity(Intent(context, WebDavPreferencesActivity::class.java))
@@ -46,7 +48,7 @@ object WebDavPlayer {
      * Builds https://[user:password@]host/base/<webDavRoot>/<torrent folder>/<file>.
      * The part of the Transmission path that equals the server root is replaced by the WebDAV root.
      */
-    internal fun buildUri(settings: WebDavSettings, downloadDir: String, filePath: String): Uri? {
+    internal fun buildUri(settings: WebDavSettings.Resolved, downloadDir: String, filePath: String): Uri? {
         val base = Uri.parse(settings.baseUrl.trimEnd('/'))
         val scheme = base.scheme ?: return null
         val host = base.encodedAuthority?.substringAfterLast('@') ?: return null
