@@ -1,0 +1,12 @@
+== keystore content (passwords are never printed) ==
+Keystore type: JKS
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+transmission, Dec 11, 2026, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): 3D:1C:DB:FB:D1:4E:39:1C:EF:43:C8:6D:10:A5:68:4F:EE:9B:18:32:43:99:C3:8B:6C:48:75:BB:5F:E7:44:0D
+
+Warning:
+The JKS keystore uses a proprietary format. It is recommended to migrate to PKCS12 which is an industry standard format using "keytool -importkeystore -srckeystore /home/runner/work/_temp/release.jks -destkeystore /home/runner/work/_temp/release.jks -deststoretype pkcs12".
+== requested alias: [transmission] ==
