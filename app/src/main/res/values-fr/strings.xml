@@ -332,4 +332,9 @@
     <string name="webdav_browser_title">Fichiers du serveur</string>
     <string name="webdav_browser_empty">Dossier vide</string>
     <string name="webdav_browser_error">Impossible de lire le dossier : %s</string>
+    <plurals name="torrents_active">
+        <item quantity="zero">%d actif</item>
+        <item quantity="one">%d actif</item>
+        <item quantity="other">%d actifs</item>
+    </plurals>
 </resources>
