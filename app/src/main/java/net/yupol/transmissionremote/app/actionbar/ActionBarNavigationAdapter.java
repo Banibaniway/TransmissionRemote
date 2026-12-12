@@ -150,7 +150,7 @@ public class ActionBarNavigationAdapter extends BaseAdapter {
         Filter activeFilter = app.getActiveFilter();
 
         TextView filterName = view.findViewById(R.id.filter_name);
-        java.util.List<net.yupol.transmissionremote.app.model.json.Torrent> torrents = app.getTorrents();
+        java.util.Collection<net.yupol.transmissionremote.app.model.json.Torrent> torrents = app.getTorrents();
         int total = torrents.size();
         int active = 0;
         for (net.yupol.transmissionremote.app.model.json.Torrent t : torrents) {
