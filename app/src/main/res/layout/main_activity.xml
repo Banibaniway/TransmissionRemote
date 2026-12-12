@@ -37,13 +37,13 @@
                     custom:enabled="true"/>
                 <TextView
                     android:id="@+id/torrent_count_summary"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="12dp"
+                    android:gravity="center"
                     android:maxLines="2"
                     android:textSize="12sp"
-                    android:textColor="?android:attr/textColorPrimaryInverse"/>
+                    android:textColor="@color/text_primary_inverse"/>
             </androidx.appcompat.widget.Toolbar>
         </LinearLayout>
 
