@@ -35,6 +35,15 @@
                     custom:src_enabled="@drawable/ic_turtle_active"
                     custom:src_disabled="@drawable/ic_turtle_default"
                     custom:enabled="true"/>
+                <TextView
+                    android:id="@+id/torrent_count_summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="12dp"
+                    android:maxLines="2"
+                    android:textSize="12sp"
+                    android:textColor="?android:attr/textColorPrimaryInverse"/>
             </androidx.appcompat.widget.Toolbar>
         </LinearLayout>
 

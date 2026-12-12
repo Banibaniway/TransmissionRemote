@@ -30,6 +30,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.SearchView;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -874,6 +875,7 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
         }
 
         updateSpeedActions(torrents);
+        updateTorrentCountSummary(torrents);
 
         toolbarSpinnerAdapter.notifyDataSetChanged();
     }
@@ -1144,6 +1146,19 @@ public class MainActivity extends BaseSpiceActivity implements TorrentUpdater.To
                 Log.e(TAG, "Session settings updated successfully");
             }
         });
+    }
+
+    private void updateTorrentCountSummary(Collection<Torrent> torrents) {
+        if (bottomToolbar == null) return;
+        TextView summary = bottomToolbar.findViewById(R.id.torrent_count_summary);
+        if (summary == null) return;
+        int total = torrents.size();
+        int active = 0;
+        for (Torrent t : torrents) {
+            if (!t.isPaused()) active++;
+        }
+        summary.setText(getResources().getQuantityString(R.plurals.torrents, total, total)
+                + "\n" + getResources().getQuantityString(R.plurals.torrents_active, active, active));
     }
 
     private void updateSpeedActions(Collection<Torrent> torrents) {

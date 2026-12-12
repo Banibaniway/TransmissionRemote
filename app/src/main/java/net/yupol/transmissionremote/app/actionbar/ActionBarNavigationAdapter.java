@@ -150,17 +150,7 @@ public class ActionBarNavigationAdapter extends BaseAdapter {
         Filter activeFilter = app.getActiveFilter();
 
         TextView filterName = view.findViewById(R.id.filter_name);
-        java.util.Collection<net.yupol.transmissionremote.app.model.json.Torrent> torrents = app.getTorrents();
-        int total = torrents.size();
-        int active = 0;
-        for (net.yupol.transmissionremote.app.model.json.Torrent t : torrents) {
-            if (!t.isPaused()) active++;
-        }
-        android.content.res.Resources res = context.getResources();
-        filterName.setText(context.getString(activeFilter.getNameResId())
-                + " \u00b7 " + res.getQuantityString(R.plurals.torrents, total, total)
-                + " \u00b7 " + res.getQuantityString(R.plurals.torrents_active, active, active));
-        filterName.setSingleLine(true);
+        filterName.setText(activeFilter.getNameResId());
 
         filterName.setTextColor(activeFilter.equals(Filters.ALL) ? textColorPrimaryInverse : alternativeAccentColor);
 
