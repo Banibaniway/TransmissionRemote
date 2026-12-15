@@ -57,7 +57,7 @@ object WebDavPlayer {
     private fun launchPlayer(context: Context, uri: Uri, fileName: String) {
         val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mimeTypeOf(fileName))
         try {
-            context.startActivity(Intent.createChooser(intent, context.getString(R.string.webdav_play_with)))
+            context.startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(context, R.string.webdav_no_player, Toast.LENGTH_LONG).show()
         }
